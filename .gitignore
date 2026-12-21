@@ -1,1 +1,12 @@
-*__pycache__
+__pycache__/
+*.py[cod]
+*$py.class
+*.pkl
+!checkpoints/ntuples_best.pkl
+checkpoints/runs/
+.cache/
+tmp/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
