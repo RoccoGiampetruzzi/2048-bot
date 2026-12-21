@@ -8,17 +8,21 @@ from src.bots.ntuple import NTupleNetBot, load_agent, train_ntuple_bot
 from src.game import Game2048
 
 
+DEFAULT_NTUPLE_CHECKPOINT = Path("checkpoints/ntuple_best_8006games.pkl")
+
+
 def _build_bot(args):
     if args.bot == "mcts":
         return MCTSBot(n_iterations=args.iterations, depth=args.depth)
     if args.bot == "flat":
         return FlatMCBot(n_iterations=args.iterations, depth=args.depth)
     if args.bot == "ntuple":
-        if args.checkpoint and Path(args.checkpoint).exists():
-            n_games, agent = load_agent(args.checkpoint)
-            print(f"Loaded NTupleNetBot checkpoint ({n_games} games trained)")
+        ckpt = Path(args.checkpoint) if args.checkpoint else DEFAULT_NTUPLE_CHECKPOINT
+        if ckpt.exists():
+            n_games, agent = load_agent(ckpt)
+            print(f"Loaded NTupleNetBot checkpoint from {ckpt} ({n_games} games trained)")
             return agent
-        print("No checkpoint provided/found; using untrained NTupleNetBot.")
+        print("No checkpoint found; using untrained NTupleNetBot.")
         return NTupleNetBot()
     raise ValueError(f"Unknown bot: {args.bot}")
 

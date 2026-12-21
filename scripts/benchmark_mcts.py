@@ -32,7 +32,7 @@ def run_benchmark(n_games: int, n_iterations: int, depth: int, save: bool = True
         max_exponents.append(game.max_tile)
 
     if save:
-        out_dir = Path("benchmark_data") / f"{n_iterations}_{depth}"
+        out_dir = Path("benchmark_data") / "mcts" / f"{n_iterations}_{depth}"
         out_dir.mkdir(parents=True, exist_ok=True)
         np.save(out_dir / "runtimes_MCTS.npy", np.array(runtimes))
         np.save(out_dir / "results_MCTS.npy", np.array(results))
