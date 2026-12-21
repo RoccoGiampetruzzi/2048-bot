@@ -15,7 +15,7 @@ from src.game import Game2048
 
 def run_benchmark(
     n_games: int = 50,
-    checkpoint: str = "checkpoints/ntuple_best_8006games.pkl",
+    checkpoint: str = "checkpoints/ntuples_best.pkl",
     save: bool = True,
 ) -> None:
     ckpt_path = Path(checkpoint)
@@ -55,7 +55,7 @@ def run_benchmark(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Benchmark NTupleNetBot.")
     parser.add_argument("--games", type=int, default=50)
-    parser.add_argument("--checkpoint", type=str, default="checkpoints/ntuple_best_8006games.pkl")
+    parser.add_argument("--checkpoint", type=str, default="checkpoints/ntuples_best.pkl")
     parser.add_argument("--no-save", action="store_true")
     args = parser.parse_args()
 

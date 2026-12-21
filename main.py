@@ -8,7 +8,7 @@ from src.bots.ntuple import NTupleNetBot, load_agent, train_ntuple_bot
 from src.game import Game2048
 
 
-DEFAULT_NTUPLE_CHECKPOINT = Path("checkpoints/ntuple_best_8006games.pkl")
+DEFAULT_NTUPLE_CHECKPOINT = Path("checkpoints/ntuples_best.pkl")
 
 
 def _build_bot(args):
@@ -62,7 +62,8 @@ def main() -> None:
     train_p.add_argument("--alpha", type=float, default=0.1, help="TD learning rate.")
     train_p.add_argument("--td-lambda", action="store_true", help="Use TD(lambda) instead of TD(0).")
     train_p.add_argument("--checkpoint", type=str, default=None, help="Resume from checkpoint .pkl.")
-    train_p.add_argument("--save-path", type=str, default="tmp/ntuple_checkpoint.pkl")
+    train_p.add_argument("--runs-dir", type=str, default="checkpoints/runs", help="Directory for timestamped training runs.")
+    train_p.add_argument("--save-every", type=int, default=10, help="Save a checkpoint every N steps.")
 
     args = parser.parse_args()
 
@@ -88,7 +89,8 @@ def main() -> None:
             alpha=args.alpha,
             use_td_lambda=args.td_lambda,
             checkpoint_path=args.checkpoint,
-            save_path=args.save_path,
+            runs_dir=args.runs_dir,
+            save_every=args.save_every,
         )
 
 

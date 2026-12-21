@@ -1,6 +1,7 @@
 """N-Tuple Network Reinforcement Learning bot (TD(0) and TD(lambda)) for 2048."""
 
 from collections import namedtuple
+from datetime import datetime
 from pathlib import Path
 import pickle
 import time
@@ -189,9 +190,10 @@ def train_ntuple_bot(
     alpha: float = 0.1,
     use_td_lambda: bool = False,
     checkpoint_path: str | Path | None = None,
-    save_path: str | Path = "tmp/ntuple_checkpoint.pkl",
+    runs_dir: str | Path = "checkpoints/runs",
+    save_every: int = 10,
 ) -> tuple[int, NTupleNetBot]:
-    """Train an NTupleNetBot and optionally save checkpoints."""
+    """Train an NTupleNetBot and save periodic checkpoints in a timestamped run folder."""
     if checkpoint_path is not None and Path(checkpoint_path).exists():
         n_games, agent = load_agent(checkpoint_path)
         print(f"Loaded agent from {checkpoint_path} ({n_games} games played)")
@@ -200,9 +202,18 @@ def train_ntuple_bot(
         agent = NTupleNetBot(TUPLES)
         print("Initialized fresh NTupleNetBot")
 
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir = Path(runs_dir) / timestamp
+    run_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Checkpoints for this run will be saved under {run_dir}")
+
+    def _ckpt_path(games_count: int) -> Path:
+        return run_dir / f"ntuples_{timestamp}_{games_count}games.pkl"
+
     start_time = time.time()
+    last_saved_games = -1
     try:
-        for _ in range(steps):
+        for step_idx in range(1, steps + 1):
             matches = [
                 play_single_game(agent, alpha=alpha, use_td_lambda=use_td_lambda)
                 for _ in range(episodes)
@@ -221,9 +232,15 @@ def train_ntuple_bot(
                 f"2048 Rate: {n2048 / len(matches):4.0%} | "
                 f"Max Tile: {max_tile}"
             )
+
+            if save_every > 0 and step_idx % save_every == 0:
+                saved = save_agent(agent, n_games, _ckpt_path(n_games))
+                last_saved_games = n_games
+                print(f"Saved periodic checkpoint -> {saved}")
     except KeyboardInterrupt:
         print("\nTraining interrupted by user.")
 
-    saved = save_agent(agent, n_games, save_path)
-    print(f"Saved agent to {saved}")
+    if n_games != last_saved_games:
+        saved = save_agent(agent, n_games, _ckpt_path(n_games))
+        print(f"Saved final run checkpoint -> {saved}")
     return n_games, agent

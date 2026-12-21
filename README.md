@@ -21,6 +21,7 @@ This project was developed as a university Reinforcement Learning project and im
 ```text
 2048-Bot/
 ├── main.py                              # Unified CLI (play, watch, train)
+├── results_comparison.ipynb             # Performance comparison & demo notebook
 ├── requirements.txt
 ├── src/
 │   ├── config.py                        # UI constants, hyperparameters, lookup table loader
@@ -30,13 +31,11 @@ This project was developed as a university Reinforcement Learning project and im
 │       ├── mcts.py                      # MCTSBot & FlatMCBot
 │       └── ntuple.py                    # NTupleNetBot (TD(0) / TD(lambda))
 ├── checkpoints/
-│   ├── ntuple_best_8006games.pkl        # Best pre-trained N-Tuple Network agent (default)
-│   └── ntuple_1209games.pkl             # Early-stage N-Tuple Network checkpoint
+│   ├── ntuples_best.pkl                 # Best pre-trained N-Tuple Network agent (default)
+│   └── runs/                            # Local timestamped training runs (gitignored)
 ├── benchmark_data/
 │   ├── mcts/                            # Saved MCTS benchmark results (.npy)
 │   └── ntuple/                          # Saved N-Tuple benchmark results (.npy)
-├── notebooks/
-│   └── results_comparison.ipynb         # Performance comparison & demo notebook
 ├── scripts/
 │   ├── benchmark_mcts.py                # Multi-game MCTS benchmark runner
 │   ├── benchmark_ntuple.py              # Multi-game N-Tuple Network benchmark runner
@@ -66,7 +65,7 @@ python main.py play --cli
 
 ### Watch a Bot Play
 ```bash
-# Best pre-trained N-Tuple Network bot (loads checkpoints/ntuple_best_8006games.pkl)
+# Best pre-trained N-Tuple Network bot (loads checkpoints/ntuples_best.pkl)
 python main.py watch --bot ntuple
 
 # MCTS bot in Pygame UI
@@ -78,8 +77,8 @@ python main.py watch --bot flat --iterations 50 --depth 20 --cli
 
 ### Train the N-Tuple Network Agent
 ```bash
-# Train with TD(0)
-python main.py train --steps 100 --episodes 100 --alpha 0.1
+# Train with TD(0) (saves periodic checkpoints into checkpoints/runs/<timestamp>/)
+python main.py train --steps 100 --episodes 100 --alpha 0.1 --save-every 10
 
 # Train with TD(lambda)
 python main.py train --steps 100 --episodes 100 --alpha 0.01 --td-lambda
@@ -91,7 +90,7 @@ python main.py train --steps 100 --episodes 100 --alpha 0.01 --td-lambda
 python scripts/benchmark_mcts.py --games 50 --iterations 20 --depth 20
 python scripts/benchmark_ntuple.py --games 50
 
-# Plot comparison charts (or open notebooks/results_comparison.ipynb)
+# Plot comparison charts (or open results_comparison.ipynb)
 python scripts/plot_benchmarks.py
 
 # Run unit tests
@@ -103,7 +102,6 @@ python -m unittest discover -s tests -v
 | Agent | Mean Score | Best Score | Max Tile | Mean Runtime / Game |
 | --- | :---: | :---: | :---: | :---: |
 | `MCTSBot` (`50x5`, best mean MCTS) | 10,938 | 25,436 | 2048 | 10.98s |
-| `NTupleNetBot` (`1209` games) | 10,131 | 31,424 | 2048 | 0.32s |
 | `NTupleNetBot` (`8006` games, best) | **15,654** | **33,024** | **2048** | **0.39s** |
 
 ## Authors

@@ -1,9 +1,11 @@
 """Unit tests for Game2048 engine and bots."""
 
+from pathlib import Path
+import tempfile
 import unittest
 
 from src.bots.mcts import FlatMCBot, MCTSBot
-from src.bots.ntuple import NTupleNetBot, play_single_game
+from src.bots.ntuple import NTupleNetBot, play_single_game, train_ntuple_bot
 from src.config import DOWN, LEFT, RIGHT, UP
 from src.game import Game2048, apply_move, get_available_moves, get_tile
 
@@ -59,6 +61,19 @@ class TestBots(unittest.TestCase):
 
         match_tdl = play_single_game(agent, alpha=0.01, use_td_lambda=True)
         self.assertGreater(len(match_tdl.transition_records), 0)
+
+    def test_train_ntuple_creates_timestamped_run_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            n_games, _ = train_ntuple_bot(
+                steps=2,
+                episodes=1,
+                runs_dir=tmpdir,
+                save_every=1,
+            )
+            self.assertEqual(n_games, 2)
+            pkl_files = list(Path(tmpdir).glob("*/*.pkl"))
+            self.assertEqual(len(pkl_files), 2)
+            self.assertTrue(any(p.name.endswith("_2games.pkl") for p in pkl_files))
 
 
 if __name__ == "__main__":
