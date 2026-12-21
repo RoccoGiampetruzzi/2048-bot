@@ -40,7 +40,7 @@ LEFT = 3
 ACTION_NAMES = {DOWN: "DOWN", RIGHT: "RIGHT", UP: "UP", LEFT: "LEFT"}
 
 _OPS_CACHE = None
-_DEFAULT_OPS_PATH = Path(__file__).resolve().parent.parent / "move_data.pkl"
+_DEFAULT_OPS_PATH = Path(__file__).resolve().parent.parent / ".cache" / "move_data.pkl"
 
 
 def get_ops(cache_path: Path = _DEFAULT_OPS_PATH) -> dict:
@@ -58,6 +58,7 @@ def get_ops(cache_path: Path = _DEFAULT_OPS_PATH) -> dict:
 
     _OPS_CACHE = precompute_operations()
     try:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
         with cache_path.open("wb") as f:
             pickle.dump(_OPS_CACHE, f)
     except OSError:
