@@ -2,6 +2,8 @@
 
 Reinforcement Learning and Monte Carlo Tree Search (MCTS) agents for playing **2048**, built on a fast 64-bit bitboard game engine.
 
+**Authors:** Rocco Critiano Giampetruzzi, Alessandro Ardenghi.
+
 ## Overview
 
 This project was developed as a university Reinforcement Learning project and implements multiple AI approaches to solve 2048:
@@ -104,7 +106,4 @@ python -m unittest discover -s tests -v
 | `MCTSBot` (`50x5`, best mean MCTS) | 10,938 | 25,436 | 2048 | 10.98s |
 | `NTupleNetBot` (`8006` games, best) | **15,654** | **33,024** | **2048** | **0.39s** |
 
-## Authors
-
-- **Rocco**
-- **Alessandro Ardenghi**
+![2048-Bot Benchmark Comparison](assets/benchmark_comparison.png)
