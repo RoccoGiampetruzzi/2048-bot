@@ -2,7 +2,9 @@
 
 Reinforcement Learning and Monte Carlo Tree Search (MCTS) agents for playing **2048**, built on a fast 64-bit bitboard game engine.
 
-**Authors:** Rocco Critiano Giampetruzzi, Alessandro Ardenghi.
+**Authors:** Rocco Cristiano Giampetruzzi, Alessandro Ardenghi.
+**Date:** Mar 19, 2025.
+**Course:** Design of AI Systems
 
 ## Overview
 
